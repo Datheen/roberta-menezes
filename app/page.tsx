@@ -21,30 +21,47 @@ const siteUrl = 'https://psirobertamenezes.com.br';
 
 const professionalSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Roberta Keite Bento de Menezes',
-  url: siteUrl,
-  image: `${siteUrl}/images/sobre-image-1.webp`,
-  email: 'robertamenezes@gmail.com',
-  telephone: '+5592988435324',
-  jobTitle: 'Psicóloga, Neuropsicóloga, Psicopedagoga e Psicóloga Jurídica e Forense',
-  identifier: {
-    '@type': 'PropertyValue',
-    propertyID: 'CRP',
-    value: '20/13108',
-  },
-  sameAs: [
-    'https://www.instagram.com/psirobertamenezes/',
-    'https://www.facebook.com/roberta.menezes.79',
-  ],
-  knowsAbout: [
-    'Psicologia Clínica',
-    'Neuropsicologia',
-    'Psicopedagogia',
-    'Psicologia Jurídica e Forense',
-    'Terapia Cognitivo-Comportamental',
-    'Análise do Comportamento Aplicada',
-    'Avaliação psicológica e neuropsicológica',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#profissional`,
+      name: 'Roberta Keite Bento de Menezes',
+      url: siteUrl,
+      image: `${siteUrl}/images/sobre-image-1.webp`,
+      email: 'robertamenezes@gmail.com',
+      telephone: '+5592988435324',
+      jobTitle: 'Psicóloga, Neuropsicóloga, Psicopedagoga e Psicóloga Jurídica e Forense',
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'CRP',
+        value: '20/13108',
+      },
+      sameAs: [
+        'https://www.instagram.com/psirobertamenezes/',
+        'https://www.facebook.com/roberta.menezes.79',
+      ],
+      knowsAbout: [
+        'Psicologia Clínica',
+        'Neuropsicologia',
+        'Psicopedagogia',
+        'Psicologia Jurídica e Forense',
+        'Terapia Cognitivo-Comportamental',
+        'Análise do Comportamento Aplicada',
+        'Avaliação psicológica e neuropsicológica',
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${siteUrl}/#atendimento-psicologico`,
+      name: 'Atendimento psicológico presencial em Manaus e online no Brasil',
+      serviceType: ['Psicoterapia', 'Avaliação psicológica', 'Avaliação neuropsicológica'],
+      provider: { '@id': `${siteUrl}/#profissional` },
+      areaServed: [
+        { '@type': 'City', name: 'Manaus' },
+        { '@type': 'AdministrativeArea', name: 'Amazonas' },
+        { '@type': 'Country', name: 'Brasil' },
+      ],
+    },
   ],
 };
 

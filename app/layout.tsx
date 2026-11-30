@@ -7,8 +7,8 @@ const siteUrl = "https://psirobertamenezes.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Roberta Menezes | Psicóloga e Neuropsicóloga",
-  description: "Psicoterapia, avaliações psicológicas e neuropsicológicas, acompanhamento de TEA e orientação familiar. Atendimento online ou presencial. CRP 20/13108.",
+  title: "Psicóloga em Manaus (AM) | Roberta Menezes",
+  description: "Psicóloga, neuropsicóloga e psicopedagoga em Manaus, Amazonas. Psicoterapia presencial em Manaus e atendimento online em todo o Brasil. CRP 20/13108.",
   applicationName: "Roberta Menezes Psicologia",
   alternates: {
     canonical: "/",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "Roberta Menezes Psicologia",
-    title: "Roberta Menezes | Psicóloga e Neuropsicóloga",
-    description: "Psicoterapia, avaliações psicológicas e neuropsicológicas, acompanhamento de TEA e orientação familiar. Atendimento online ou presencial.",
+    title: "Psicóloga em Manaus (AM) | Roberta Menezes",
+    description: "Psicoterapia presencial em Manaus e atendimento psicológico online em todo o Brasil. Psicóloga e neuropsicóloga, CRP 20/13108.",
     url: "/",
     images: [
       {
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Roberta Menezes | Psicóloga e Neuropsicóloga",
-    description: "Psicoterapia e avaliações psicológicas. Atendimento online ou presencial. CRP 20/13108.",
+    title: "Psicóloga em Manaus (AM) | Roberta Menezes",
+    description: "Psicoterapia presencial em Manaus e atendimento psicológico online em todo o Brasil. Psicóloga e neuropsicóloga, CRP 20/13108.",
     images: ["/images/hero-image2.webp"],
   },
 };
