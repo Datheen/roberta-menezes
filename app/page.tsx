@@ -547,7 +547,7 @@ export default function Home() {
             </div>
           </div>
           <footer className="border-t border-[#bfc9bf]/70 px-5 py-5 text-center text-[11px] text-[#68736b]">
-            © 2026 Roberta Menezes - Psicóloga | Todos os direitos reservados
+            © 2026 Roberta Menezes - Psicologia | Todos os direitos reservados
           </footer>
         </section>
       </main>

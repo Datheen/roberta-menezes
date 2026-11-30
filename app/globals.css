@@ -15,7 +15,7 @@ body {
 
 @property --social-glow-angle {
   syntax: "<angle>";
-  inherits: false;
+  inherits: true;
   initial-value: 0deg;
 }
 
@@ -23,6 +23,7 @@ body {
   position: relative;
   isolation: isolate;
   border-color: transparent;
+  animation: social-border-orbit 4s linear infinite;
   transition: box-shadow 220ms ease, transform 220ms ease, background-color 220ms ease;
 }
 
@@ -48,7 +49,6 @@ body {
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  animation: social-border-orbit 4s linear infinite;
 }
 
 .social-link::after {
