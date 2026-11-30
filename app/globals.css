@@ -74,6 +74,26 @@ body {
   box-shadow: 0 5px 16px rgba(86, 114, 93, 0.2);
 }
 
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  8%,
+  20% {
+    transform: scale(1.18);
+  }
+  14%,
+  28% {
+    transform: scale(1.04);
+  }
+}
+
+.heart-beat {
+  transform-origin: center;
+  animation: heart-beat 1.4s ease-in-out infinite;
+}
+
 @keyframes hero-title-char-enter {
   from {
     filter: blur(6px);
@@ -108,6 +128,10 @@ body {
   }
 
   .hero-title-char {
+    animation: none;
+  }
+
+  .heart-beat {
     animation: none;
   }
 }

@@ -17,6 +17,36 @@ import {
 } from 'lucide-react';
 
 const whatsappUrl = 'https://wa.me/5592988435324';
+const siteUrl = 'https://psirobertamenezes.com.br';
+
+const professionalSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Roberta Keite Bento de Menezes',
+  url: siteUrl,
+  image: `${siteUrl}/images/sobre-image-1.webp`,
+  email: 'robertamenezes@gmail.com',
+  telephone: '+5592988435324',
+  jobTitle: 'Psicóloga, Neuropsicóloga, Psicopedagoga e Psicóloga Jurídica e Forense',
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'CRP',
+    value: '20/13108',
+  },
+  sameAs: [
+    'https://www.instagram.com/psirobertamenezes/',
+    'https://www.facebook.com/roberta.menezes.79',
+  ],
+  knowsAbout: [
+    'Psicologia Clínica',
+    'Neuropsicologia',
+    'Psicopedagogia',
+    'Psicologia Jurídica e Forense',
+    'Terapia Cognitivo-Comportamental',
+    'Análise do Comportamento Aplicada',
+    'Avaliação psicológica e neuropsicológica',
+  ],
+};
 
 const navigation = [
   { label: 'Início', href: '#inicio' },
@@ -230,6 +260,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-white text-[#2c302e]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalSchema).replace(/</g, '\\u003c') }}
+      />
       <header className="relative z-20 mx-auto flex min-h-19.5 max-w-7xl items-center justify-between px-5 sm:px-8 lg:min-h-23 lg:px-12">
         <a aria-label="Roberta Menezes, início" className="flex items-center gap-3" href="#inicio">
           <Image
@@ -303,9 +337,9 @@ export default function Home() {
               SAÚDE MENTAL <span className="px-1">•</span> AUTOCONHECIMENTO <span className="px-1">•</span> EQUILÍBRIO
             </p>
             <h1
-              aria-label="Cuidar da sua mente também é prioridade"
               className="font-serif text-[clamp(2.8rem,8vw,4.5rem)] leading-[1.08] text-[#2c302e]"
             >
+              <span className="sr-only">Cuidar da sua mente também é prioridade</span>
               <span aria-hidden="true" className="block">
                 <AnimatedTitleText startIndex={0} text="Cuidar da sua " />
               </span>
@@ -338,7 +372,7 @@ export default function Home() {
                 alt="Psicóloga em seu consultório acolhedor, com uma ilustração botânica ao fundo"
                 className="object-cover object-center"
                 fill
-                priority
+                preload
                 quality={90}
                 sizes="(max-width: 1024px): 100vw, 50vw"
                 src="/images/hero-image2.webp"
@@ -355,7 +389,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-0 lg:px-12 lg:py-20">
             <div className="flex flex-col gap-7 lg:border-r lg:border-[#e2e4df] lg:pr-10">
               <div>
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#829084]">SOBRE A PROFISSIONAL</p>
+                <p className="text-[10px] -mt-5 font-semibold tracking-[0.2em] text-[#829084]">SOBRE A PROFISSIONAL</p>
                 <Image
                   alt="Roberta Menezes"
                   className="my-8 h-auto w-64 object-contain object-left sm:w-80"
@@ -462,7 +496,7 @@ export default function Home() {
           <span aria-hidden="true" className="pointer-events-none absolute -right-4 top-16 hidden font-serif text-[18rem] leading-none text-[#56725d]/10 lg:block">Ψ</span>
           <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 lg:py-28">
             <div className="mx-auto max-w-xl self-center text-center lg:mx-0">
-              <Heart aria-hidden="true" className="mx-auto text-[#667c6b]" size={21} strokeWidth={1.4} />
+              <Heart aria-hidden="true" className="heart-beat mx-auto fill-current text-[#667c6b]" size={21} strokeWidth={1.4} />
               <h2 className="mt-4 font-serif text-3xl leading-tight text-[#526e5a] sm:text-4xl">
                 Você não precisa enfrentar isso sozinho(a).
               </h2>
@@ -483,7 +517,7 @@ export default function Home() {
                 </a>
                 <span aria-hidden="true" className="hidden h-4 border-l border-[#aebbb0] sm:block" />
                 <a className="inline-flex items-center gap-2 hover:text-[#304737]" href="https://instagram.com/psicologarobertameneses" rel="noreferrer" target="_blank">
-                  <SiInstagram aria-hidden="true" size={16} /> @psicologarobertameneses
+                  <SiInstagram aria-hidden="true" size={16} /> @psirobertamenezes
                 </a>
               </div>
               <div className="mx-auto mt-8 w-full max-w-lg border-t border-[#b9c5ba]/70 pt-6">
@@ -542,7 +576,6 @@ export default function Home() {
                 alt={selectedAboutImage.alt}
                 className="object-contain"
                 fill
-                priority
                 sizes="(max-width: 640px) 100vw, 90vw"
                 src={selectedAboutImage.src}
               />
