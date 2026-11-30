@@ -13,6 +13,67 @@ body {
   font-family: var(--font-lora), serif;
 }
 
+@property --social-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.social-link {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  transition: box-shadow 220ms ease, transform 220ms ease, background-color 220ms ease;
+}
+
+.social-link::before,
+.social-link::after {
+  position: absolute;
+  z-index: 0;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--social-glow-angle),
+    transparent 0deg 255deg,
+    rgba(86, 114, 93, 0.72) 275deg,
+    #f7fff2 292deg,
+    #fff 305deg,
+    #56725d 325deg,
+    transparent 350deg 360deg
+  );
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: social-border-orbit 4s linear infinite;
+}
+
+.social-link::after {
+  inset: -1px;
+  padding: 1px;
+  filter: blur(3px);
+  opacity: 0.45;
+}
+
+.social-link > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes social-border-orbit {
+  to {
+    --social-glow-angle: 360deg;
+  }
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(86, 114, 93, 0.2);
+}
+
 @keyframes hero-title-char-enter {
   from {
     filter: blur(6px);

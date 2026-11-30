@@ -151,6 +151,7 @@ function AppointmentForm() {
         <input
           autoComplete="email"
           className="min-h-12 rounded-lg border border-[#dce0d9] bg-[#fffefa] px-4 font-normal outline-none transition focus:border-[#56725d] focus:ring-2 focus:ring-[#56725d]/15"
+          id="form-email"
           name="email"
           placeholder="voce@exemplo.com"
           pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
@@ -188,7 +189,7 @@ function AppointmentForm() {
           type="submit"
         >
           <Mail aria-hidden="true" size={17} />
-          Enviar solicitação
+          Enviar e-mail
         </button>
         <p className="mt-3 text-xs leading-relaxed text-[#69716b]">
           Seus dados serão enviados com segurança para que a Roberta possa responder ao seu contato.
@@ -258,11 +259,9 @@ export default function Home() {
 
         <a
           className="hidden min-h-11 items-center gap-2 rounded-full bg-[#56725d] px-5 text-xs font-medium text-white transition hover:bg-[#465e4c] md:inline-flex"
-          href={whatsappUrl}
-          rel="noreferrer"
-          target="_blank"
+          href="#form-email"
         >
-          <SiWhatsapp aria-hidden="true" size={16} /> Agendar consulta
+          <Mail aria-hidden="true" size={16} /> Enviar e-mail
         </a>
         <button
           aria-expanded={menuOpen}
@@ -286,8 +285,12 @@ export default function Home() {
                 {item.label}
               </a>
             ))}
-            <a className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#56725d] px-4 text-sm text-white" href={whatsappUrl} rel="noreferrer" target="_blank">
-              <SiWhatsapp aria-hidden="true" size={16} /> Agendar consulta
+            <a
+              className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#56725d] px-4 text-sm text-white"
+              href="#form-email"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Mail aria-hidden="true" size={16} /> Enviar e-mail
             </a>
           </nav>
         )}
@@ -348,7 +351,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="relative z-10 -mt-8 rounded-t-4xl border-t border-[#e5e6e1] bg-[#fbfaf7] lg:-mt-12 lg:rounded-t-[3rem]" id="sobre">
+        <section className="relative z-10 -mt-8 rounded-none border-t-8 border-[#9ca08c] bg-[#fbfaf7] lg:-mt-12 lg:rounded-t-[3rem] lg:border-t lg:border-[#e5e6e1]" id="sobre">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-0 lg:px-12 lg:py-20">
             <div className="flex flex-col gap-7 lg:border-r lg:border-[#e2e4df] lg:pr-10">
               <div>
@@ -486,15 +489,15 @@ export default function Home() {
               <div className="mx-auto mt-8 w-full max-w-lg border-t border-[#b9c5ba]/70 pt-6">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-[#718078]">SIGA MINHAS REDES SOCIAIS</p>
                 <div className="mt-4 grid gap-2 text-left sm:grid-cols-3">
-                  <a className="flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="https://www.instagram.com/psirobertamenezes/" rel="noreferrer" target="_blank">
+                  <a className="social-link flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="https://www.instagram.com/psirobertamenezes/" rel="noreferrer" target="_blank">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e8ece8] text-[#617767]"><SiInstagram aria-hidden="true" size={17} /></span>
                     <span className="min-w-0"><span className="block text-xs font-semibold text-[#46574b]">Instagram</span><span className="mt-0.5 block truncate text-[10px] text-[#69736b]">@psirobertamenezes</span></span>
                   </a>
-                  <a className="flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="https://www.facebook.com/roberta.menezes.79" rel="noreferrer" target="_blank">
+                  <a className="social-link flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="https://www.facebook.com/roberta.menezes.79" rel="noreferrer" target="_blank">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e8ece8] text-[#617767]"><SiFacebook aria-hidden="true" size={17} /></span>
                     <span className="min-w-0"><span className="block text-xs font-semibold text-[#46574b]">Facebook</span><span className="mt-0.5 block truncate text-[10px] text-[#69736b]">Perfil profissional</span></span>
                   </a>
-                  <a className="flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="mailto:robertamenezes@gmail.com">
+                  <a className="social-link flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="mailto:robertamenezes@gmail.com">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e8ece8] text-[#617767]"><Mail aria-hidden="true" size={17} /></span>
                     <span className="min-w-0"><span className="block text-xs font-semibold text-[#46574b]">E-mail</span><span className="mt-0.5 block truncate text-[10px] text-[#69736b]">robertamenezes@gmail.com</span></span>
                   </a>
