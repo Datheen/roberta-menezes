@@ -1,15 +1,18 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { SiFacebook, SiInstagram, SiWhatsapp } from 'react-icons/si';
 import {
   BookOpen,
   Brain,
+  Check,
+  ChevronDown,
   GraduationCap,
   Heart,
   Mail,
   Menu,
+  LoaderCircle,
   ShieldCheck,
   Sparkles,
   UsersRound,
@@ -28,7 +31,7 @@ const professionalSchema = {
       name: 'Roberta Keite Bento de Menezes',
       url: siteUrl,
       image: `${siteUrl}/images/sobre-image-1.webp`,
-      email: 'robertamenezes@gmail.com',
+      email: 'roberta.keite@gmail.com',
       telephone: '+5592988435324',
       jobTitle: 'Psicóloga, Neuropsicóloga, Psicopedagoga e Psicóloga Jurídica e Forense',
       identifier: {
@@ -176,8 +179,31 @@ function AnimatedTitleText({
 }
 
 function AppointmentForm() {
+  const [submissionState, setSubmissionState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setSubmissionState('sending');
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (!response.ok) throw new Error('O envio não foi concluído.');
+
+      form.reset();
+      setSubmissionState('success');
+    } catch {
+      setSubmissionState('error');
+    }
+  }
+
   return (
-    <form action="https://formspree.io/f/mkjrlgnp" method="POST" className="grid gap-5 sm:grid-cols-2">
+    <form action="https://formspree.io/f/mkjrlgnp" method="POST" onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
       <input name="_subject" type="hidden" value="Novo contato pelo site" />
       <label aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
         Não preencha este campo
@@ -201,7 +227,7 @@ function AppointmentForm() {
           id="form-email"
           name="email"
           placeholder="voce@exemplo.com"
-          pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+          pattern="[A-Za-z0-9._%+\x2d]+@[A-Za-z0-9.\x2d]+\.[A-Za-z]{2,}"
           type="email"
           title="Digite um e-mail válido, como voce@exemplo.com."
           required
@@ -219,27 +245,40 @@ function AppointmentForm() {
       </label>
       <label className="grid gap-2 text-sm font-medium text-[#424b45] sm:col-span-2">
         Preferência de atendimento
-        <select
-          className="min-h-12 rounded-lg border border-[#dce0d9] bg-[#fffefa] px-4 font-normal outline-none transition focus:border-[#56725d] focus:ring-2 focus:ring-[#56725d]/15"
-          defaultValue=""
-          name="preferencia_atendimento"
-          required
-        >
-          <option disabled value="">Selecione uma opção</option>
-          <option value="Online">Online</option>
-          <option>Presencial</option>
-        </select>
+        <span className="relative block">
+          <select
+            className="min-h-12 w-full appearance-none rounded-lg border border-[#dce0d9] bg-[#fffefa] py-3 pl-4 pr-12 font-normal outline-none transition focus:border-[#56725d] focus:ring-2 focus:ring-[#56725d]/15"
+            defaultValue=""
+            name="preferencia_atendimento"
+            required
+          >
+            <option disabled value="">Selecione uma opção</option>
+            <option value="Online">Online</option>
+            <option>Presencial</option>
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#69716b]" size={17} />
+        </span>
       </label>
       <div className="sm:col-span-2">
         <button
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#56725d] px-7 text-sm font-semibold text-white transition hover:bg-[#465e4c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#465e4c] sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#56725d] px-7 text-sm font-semibold text-white transition hover:bg-[#465e4c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#465e4c] disabled:cursor-wait disabled:opacity-75 sm:w-auto"
+          disabled={submissionState === 'sending'}
           type="submit"
         >
-          <Mail aria-hidden="true" size={17} />
-          Enviar e-mail
+          {submissionState === 'sending' ? (
+            <><LoaderCircle aria-hidden="true" className="animate-spin" size={17} /> Enviando...</>
+          ) : submissionState === 'success' ? (
+            <><Check aria-hidden="true" size={17} /> Concluído!</>
+          ) : (
+            <><Mail aria-hidden="true" size={17} /> Enviar e-mail</>
+          )}
         </button>
         <p className="mt-3 text-xs leading-relaxed text-[#69716b]">
           Seus dados serão enviados com segurança para que a Roberta possa responder ao seu contato.
+        </p>
+        <p aria-live="polite" className="mt-2 text-xs leading-relaxed text-[#465e4c]" role={submissionState === 'error' ? 'alert' : 'status'}>
+          {submissionState === 'success' && 'Mensagem enviada. Os campos foram limpos.'}
+          {submissionState === 'error' && 'Não foi possível enviar sua mensagem. Tente novamente; seus dados continuam preenchidos.'}
         </p>
       </div>
     </form>
@@ -548,9 +587,9 @@ export default function Home() {
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e8ece8] text-[#617767]"><SiFacebook aria-hidden="true" size={17} /></span>
                     <span className="min-w-0"><span className="block text-xs font-semibold text-[#46574b]">Facebook</span><span className="mt-0.5 block truncate text-[10px] text-[#69736b]">Perfil profissional</span></span>
                   </a>
-                  <a className="social-link flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="mailto:robertamenezes@gmail.com">
+                  <a className="social-link flex min-w-0 items-center gap-3 rounded-xl border border-white/60 bg-white/35 p-3 transition hover:bg-white/70" href="mailto:roberta.keite@gmail.com">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e8ece8] text-[#617767]"><Mail aria-hidden="true" size={17} /></span>
-                    <span className="min-w-0"><span className="block text-xs font-semibold text-[#46574b]">E-mail</span><span className="mt-0.5 block truncate text-[10px] text-[#69736b]">robertamenezes@gmail.com</span></span>
+                    <span className="min-w-0"><span className="block text-xs font-semibold text-[#46574b]">E-mail</span><span className="mt-0.5 block truncate text-[10px] text-[#69736b]">roberta.keite@gmail.com</span></span>
                   </a>
                 </div>
               </div>
