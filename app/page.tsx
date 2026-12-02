@@ -431,7 +431,7 @@ export default function Home() {
                 preload
                 quality={90}
                 sizes="(max-width: 1024px): 100vw, 50vw"
-                src="/images/hero-image2.webp"
+                src="/images/hero-roberta.webp"
               />
               <div
                 aria-hidden="true"
